@@ -276,10 +276,14 @@ namespace TownOfUs
 
         public static void clearOldVersions()
         {
+            if (TownOfUs.IsMobile)
+            {
+                return;
+            }
             //Removes any old versions (Denoted by the suffix `.old`)
             try
             {
-                DirectoryInfo d = new DirectoryInfo(Path.GetDirectoryName(Application.dataPath) + @"\BepInEx\plugins");
+                DirectoryInfo d = new DirectoryInfo(Path.Combine(BepInEx.Paths.BepInExRootPath, "plugins"));
                 string[] files = d.GetFiles("*.old").Select(x => x.FullName).ToArray();
                 foreach (string f in files) File.Delete(f);
             }
