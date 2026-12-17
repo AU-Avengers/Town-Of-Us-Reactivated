@@ -106,7 +106,7 @@ namespace TownOfUs.NeutralRoles.DoomsayerMod
             void Listener()
             {
                 if (MeetingHud.Instance.state == MeetingHud.MeetingStates.Discussion) return;
-                var currentGuess = role.Guesses[voteArea.PlayerId];
+                var currentGuess = role.Guesses[voteArea.PlayerId.Value];
                 var guessIndex = currentGuess == "None"
                     ? -1
                     : role.PossibleGuesses.IndexOf(currentGuess);
@@ -121,7 +121,7 @@ namespace TownOfUs.NeutralRoles.DoomsayerMod
                         guessIndex = role.PossibleGuesses.Count - 1;
                 }
 
-                var newGuess = role.Guesses[voteArea.PlayerId] = role.PossibleGuesses[guessIndex];
+                var newGuess = role.Guesses[voteArea.PlayerId.Value] = role.PossibleGuesses[guessIndex];
 
                 nameText.text = newGuess == "None"
                     ? "Guess"

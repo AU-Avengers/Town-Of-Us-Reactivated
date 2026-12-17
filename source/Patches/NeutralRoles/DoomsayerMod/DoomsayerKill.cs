@@ -271,10 +271,10 @@ namespace TownOfUs.NeutralRoles.DoomsayerMod
             if (PlayerControl.LocalPlayer.Is(RoleEnum.Deputy) && !PlayerControl.LocalPlayer.Data.IsDead)
             {
                 var dep = Role.GetRole<Deputy>(PlayerControl.LocalPlayer);
-                if (dep.Buttons.Count > 0 && dep.Buttons[voteArea.PlayerId] != null)
+                if (dep.Buttons.Count > 0 && dep.Buttons[voteArea.PlayerId.Value] != null)
                 {
-                    dep.Buttons[voteArea.PlayerId].SetActive(false);
-                    dep.Buttons[voteArea.PlayerId].GetComponent<PassiveButton>().OnClick = new Button.ButtonClickedEvent();
+                    dep.Buttons[voteArea.PlayerId.Value].SetActive(false);
+                    dep.Buttons[voteArea.PlayerId.Value].GetComponent<PassiveButton>().OnClick = new Button.ButtonClickedEvent();
                 }
             }
 
