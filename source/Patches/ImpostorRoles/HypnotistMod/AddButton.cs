@@ -58,7 +58,7 @@ namespace TownOfUs.ImpostorRoles.HypnotistMod
             var hypnotistrole = Role.GetRole<Hypnotist>(PlayerControl.LocalPlayer);
             if (hypnotistrole.HysteriaActive) return;
             for (var i = 0; i < __instance.playerStates.Length; i++)
-                if (PlayerControl.LocalPlayer.PlayerId == __instance.playerStates[i].TargetPlayerId)
+                if (PlayerControl.LocalPlayer.PlayerId == __instance.playerStates[i].PlayerId)
                 {
                     GenButton(hypnotistrole, i);
                 }

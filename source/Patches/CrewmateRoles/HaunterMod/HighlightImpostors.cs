@@ -12,7 +12,7 @@ namespace TownOfUs.CrewmateRoles.HaunterMod
             {
                 foreach (var state in __instance.playerStates)
                 {
-                    if (player.PlayerId != state.TargetPlayerId) continue;
+                    if (player.PlayerId != state.PlayerId) continue;
                     var role = Role.GetRole(player);
                     if (player.Is(Faction.Impostors))
                         state.NameText.color = Palette.ImpostorRed;

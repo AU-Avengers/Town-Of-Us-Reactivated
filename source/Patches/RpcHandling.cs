@@ -844,10 +844,10 @@ namespace TownOfUs
                     case CustomRPC.SetSwaps:
                         readSByte = reader.ReadSByte();
                         SwapVotes.Swap1 =
-                            MeetingHud.Instance.playerStates.FirstOrDefault(x => x.TargetPlayerId == readSByte);
+                            MeetingHud.Instance.playerStates.FirstOrDefault(x => x.PlayerId == readSByte);
                         readSByte2 = reader.ReadSByte();
                         SwapVotes.Swap2 =
-                            MeetingHud.Instance.playerStates.FirstOrDefault(x => x.TargetPlayerId == readSByte2);
+                            MeetingHud.Instance.playerStates.FirstOrDefault(x => x.PlayerId == readSByte2);
                         PluginSingleton<TownOfUs>.Instance.Log.LogMessage("Bytes received - " + readSByte + " - " +
                                                                           readSByte2);
                         break;
@@ -1558,7 +1558,7 @@ namespace TownOfUs
                                                 foreach (var voteArea in MeetingHud.Instance.playerStates)
                                                 {
                                                     var bmer = (Blackmailer)role;
-                                                    if (voteArea.TargetPlayerId == bmer.Blackmailed.PlayerId)
+                                                    if (voteArea.PlayerId == bmer.Blackmailed.PlayerId)
                                                     {
                                                         if (BlackmailMeetingUpdate.PrevXMark != null && BlackmailMeetingUpdate.PrevOverlay != null)
                                                         {

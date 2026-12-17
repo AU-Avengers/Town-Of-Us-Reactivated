@@ -55,8 +55,8 @@ namespace TownOfUs.CrewmateRoles.SwapperMod
                 PlayerControl swapPlayer2 = null;
                 foreach (var player in PlayerControl.AllPlayerControls)
                 {
-                    if (player.PlayerId == Swap1.TargetPlayerId) swapPlayer1 = player;
-                    if (player.PlayerId == Swap2.TargetPlayerId) swapPlayer2 = player;
+                    if (player.PlayerId == Swap1.PlayerId) swapPlayer1 = player;
+                    if (player.PlayerId == Swap2.PlayerId) swapPlayer2 = player;
                 }
                 if (swapPlayer1.Data.IsDead || swapPlayer1.Data.Disconnected ||
                     swapPlayer2.Data.IsDead || swapPlayer2.Data.Disconnected) return;

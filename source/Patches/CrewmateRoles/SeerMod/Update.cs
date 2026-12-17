@@ -17,7 +17,7 @@ namespace TownOfUs.CrewmateRoles.SeerMod
                 if (!seer.Investigated.Contains(player.PlayerId)) continue;
                 foreach (var state in __instance.playerStates)
                 {
-                    if (player.PlayerId != state.TargetPlayerId) continue;
+                    if (player.PlayerId != state.PlayerId) continue;
                     var roleType = Utils.GetRole(player);
                     switch (roleType)
                     {

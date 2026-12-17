@@ -13,8 +13,8 @@ namespace TownOfUs.CrewmateRoles.ProsecutorMod
             {
                 if (!PlayerControl.LocalPlayer.Is(RoleEnum.Prosecutor)) return true;
                 var role = Role.GetRole<Prosecutor>(PlayerControl.LocalPlayer);
-                if (__instance.Parent.state == MeetingHud.VoteStates.Proceeding ||
-                    __instance.Parent.state == MeetingHud.VoteStates.Results)
+                if (__instance.Parent.state == MeetingHud.MeetingStates.Proceeding ||
+                    __instance.Parent.state == MeetingHud.MeetingStates.Results)
                     return false;
 
                 if (__instance != role.Prosecute)

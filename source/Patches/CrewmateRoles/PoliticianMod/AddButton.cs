@@ -70,7 +70,7 @@ namespace TownOfUs.CrewmateRoles.PoliticianMod
             var politicianrole = Role.GetRole<Politician>(PlayerControl.LocalPlayer);
             politicianrole.CanCampaign = true;
             for (var i = 0; i < __instance.playerStates.Length; i++)
-                if (PlayerControl.LocalPlayer.PlayerId == __instance.playerStates[i].TargetPlayerId)
+                if (PlayerControl.LocalPlayer.PlayerId == __instance.playerStates[i].PlayerId)
                 {
                     GenButton(politicianrole, i);
                 }

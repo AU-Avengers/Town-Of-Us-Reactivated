@@ -67,7 +67,7 @@ namespace TownOfUs.Modifiers.AssassinMod
                 role.Guesses.Remove(targetId);
 
                 PlayerVoteArea voteArea = MeetingHud.Instance.playerStates.First(
-                    x => x.TargetPlayerId == targetId);
+                    x => x.PlayerId == targetId);
                 voteArea.NameText.transform.localPosition = new Vector3(0.3384f, 0.0311f, -0.1f);
             }
         }

@@ -23,7 +23,7 @@ namespace TownOfUs.NeutralRoles.GuardianAngelMod
         {
             if (CustomGameOptions.GAKnowsTargetRole) return;
             foreach (var player in __instance.playerStates)
-                if (player.TargetPlayerId == role.target.PlayerId)
+                if (player.PlayerId == role.target.PlayerId)
                     player.NameText.color = new Color(1f, 0.85f, 0f, 1f);
         }
 

@@ -116,7 +116,7 @@ namespace TownOfUs.CrewmateRoles.JailorMod
         public static void ExecuteKill (Jailor jailor, PlayerControl player, bool checkLover = true)
         {
             PlayerVoteArea voteArea = MeetingHud.Instance.playerStates.First(
-                x => x.TargetPlayerId == player.PlayerId
+                x => x.PlayerId == player.PlayerId
             );
 
             var hudManager = HudManager.Instance;
@@ -285,7 +285,7 @@ namespace TownOfUs.CrewmateRoles.JailorMod
                 if (role.Blackmailed != null && !blackmailed.Contains(role.Blackmailed))
                 {
                     blackmailed.Add(role.Blackmailed);
-                    if (voteArea.TargetPlayerId == role.Blackmailed.PlayerId)
+                    if (voteArea.PlayerId == role.Blackmailed.PlayerId)
                     {
                         if (BlackmailMeetingUpdate.PrevXMark != null && BlackmailMeetingUpdate.PrevOverlay != null)
                         {
@@ -305,28 +305,28 @@ namespace TownOfUs.CrewmateRoles.JailorMod
                 if (PlayerControl.LocalPlayer.Is(RoleEnum.Vigilante) && !PlayerControl.LocalPlayer.Data.IsDead)
                 {
                     var vigi = Role.GetRole<Vigilante>(PlayerControl.LocalPlayer);
-                    ShowHideButtonsVigi.HideTarget(vigi, voteArea.TargetPlayerId);
+                    ShowHideButtonsVigi.HideTarget(vigi, voteArea.PlayerId);
                 }
 
                 if (PlayerControl.LocalPlayer.Is(AbilityEnum.Assassin) && !PlayerControl.LocalPlayer.Data.IsDead)
                 {
                     var assassin = Ability.GetAbility<Assassin>(PlayerControl.LocalPlayer);
-                    ShowHideButtons.HideTarget(assassin, voteArea.TargetPlayerId);
+                    ShowHideButtons.HideTarget(assassin, voteArea.PlayerId);
                 }
 
                 if (PlayerControl.LocalPlayer.Is(RoleEnum.Doomsayer) && !PlayerControl.LocalPlayer.Data.IsDead)
                 {
                     var doom = Role.GetRole<Doomsayer>(PlayerControl.LocalPlayer);
-                    ShowHideButtonsDoom.HideTarget(doom, voteArea.TargetPlayerId);
+                    ShowHideButtonsDoom.HideTarget(doom, voteArea.PlayerId);
                 }
 
                 if (PlayerControl.LocalPlayer.Is(RoleEnum.Deputy) && !PlayerControl.LocalPlayer.Data.IsDead)
                 {
                     var dep = Role.GetRole<Deputy>(PlayerControl.LocalPlayer);
-                    if (dep.Buttons.Count > 0 && dep.Buttons[voteArea.TargetPlayerId] != null)
+                    if (dep.Buttons.Count > 0 && dep.Buttons[voteArea.PlayerId] != null)
                     {
-                        dep.Buttons[voteArea.TargetPlayerId].SetActive(false);
-                        dep.Buttons[voteArea.TargetPlayerId].GetComponent<PassiveButton>().OnClick = new Button.ButtonClickedEvent();
+                        dep.Buttons[voteArea.PlayerId].SetActive(false);
+                        dep.Buttons[voteArea.PlayerId].GetComponent<PassiveButton>().OnClick = new Button.ButtonClickedEvent();
                     }
                 }
 
@@ -336,7 +336,7 @@ namespace TownOfUs.CrewmateRoles.JailorMod
                     var index = int.MaxValue;
                     for (var i = 0; i < swapper.ListOfActives.Count; i++)
                     {
-                        if (swapper.ListOfActives[i].Item1 == voteArea.TargetPlayerId)
+                        if (swapper.ListOfActives[i].Item1 == voteArea.PlayerId)
                         {
                             index = i;
                             break;
@@ -364,22 +364,22 @@ namespace TownOfUs.CrewmateRoles.JailorMod
 
             foreach (var playerVoteArea in meetingHud.playerStates)
             {
-                if (playerVoteArea.VotedFor != player.PlayerId) continue;
+                if (playerVoteArea.VotedForId != player.PlayerId) continue;
                 playerVoteArea.UnsetVote();
-                var voteAreaPlayer = Utils.PlayerById(playerVoteArea.TargetPlayerId);
+                var voteAreaPlayer = Utils.PlayerById(playerVoteArea.PlayerId);
                 if (voteAreaPlayer.Is(RoleEnum.Prosecutor))
                 {
                     var pros = Role.GetRole<Prosecutor>(voteAreaPlayer);
                     pros.ProsecuteThisMeeting = false;
                 }
                 if (!voteAreaPlayer.AmOwner) continue;
-                meetingHud.ClearVote();
+                meetingHud.ClearVote(playerVoteArea.VotedForId, true);
             }
 
             if (PlayerControl.LocalPlayer.Is(RoleEnum.Imitator) && !PlayerControl.LocalPlayer.Data.IsDead)
             {
                 var imitatorRole = Role.GetRole<Imitator>(PlayerControl.LocalPlayer);
-                if (MeetingHud.Instance.state != MeetingHud.VoteStates.Results && MeetingHud.Instance.state != MeetingHud.VoteStates.Proceeding)
+                if (MeetingHud.Instance.state != MeetingHud.MeetingStates.Results && MeetingHud.Instance.state != MeetingHud.MeetingStates.Proceeding)
                 {
                     AddButtonImitator.GenButton(imitatorRole, voteArea, true);
                 }
@@ -402,7 +402,7 @@ namespace TownOfUs.CrewmateRoles.JailorMod
                 if (jailor.Player.Data.IsDead || jailor.Player.Data.Disconnected) return;
                 if (jailor.Jailed.Data.IsDead || jailor.Jailed.Data.Disconnected) return;
                 foreach (var voteArea in __instance.playerStates)
-                    if (jailor.Jailed.PlayerId == voteArea.TargetPlayerId)
+                    if (jailor.Jailed.PlayerId == voteArea.PlayerId)
                     {
                         GenCell(jailor, voteArea);
                     }
@@ -413,7 +413,7 @@ namespace TownOfUs.CrewmateRoles.JailorMod
             var jailorRole = Role.GetRole<Jailor>(PlayerControl.LocalPlayer);
             if (jailorRole.Executes <= 0 || jailorRole.Jailed.Data.IsDead || jailorRole.Jailed.Data.Disconnected) return;
             for (var i = 0; i < __instance.playerStates.Length; i++)
-                if (jailorRole.Jailed.PlayerId == __instance.playerStates[i].TargetPlayerId)
+                if (jailorRole.Jailed.PlayerId == __instance.playerStates[i].PlayerId)
                 {
                     if (!(jailorRole.Jailed.IsLover() && PlayerControl.LocalPlayer.IsLover())) GenButton(jailorRole, i);
                 }

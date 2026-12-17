@@ -15,7 +15,7 @@ namespace TownOfUs.CrewmateRoles.ImitatorMod
 
         private static bool IsExempt(PlayerVoteArea voteArea)
         {
-            var player = Utils.PlayerById(voteArea.TargetPlayerId);
+            var player = Utils.PlayerById(voteArea.PlayerId);
             if (
                     player == null ||
                     !player.Data.IsDead ||
@@ -28,7 +28,7 @@ namespace TownOfUs.CrewmateRoles.ImitatorMod
         public static void GenButton(Imitator role, PlayerVoteArea voteArea, bool replace = false)
         {
             if (PlayerControl.LocalPlayer.IsJailed()) return;
-            var targetId = voteArea.TargetPlayerId;
+            var targetId = voteArea.PlayerId;
             if (IsExempt(voteArea))
             {
                 if (replace) return;

@@ -16,7 +16,7 @@ namespace TownOfUs.NeutralRoles.MercenaryMod
                 if (!merc.Bribed.Contains(player.PlayerId)) continue;
                 foreach (var state in __instance.playerStates)
                 {
-                    if (player.PlayerId != state.TargetPlayerId) continue;
+                    if (player.PlayerId != state.PlayerId) continue;
                     var colour = Color.green;
                     if (player.Is(Faction.NeutralEvil) || player.Is(RoleEnum.Amnesiac) || player.Is(RoleEnum.Mercenary)) colour = Color.red;
                     state.NameText.color = colour;

@@ -42,7 +42,7 @@ namespace TownOfUs.CrewmateRoles.ImitatorMod
                 if (imitator.jailedPlayer.Data.IsDead || imitator.jailedPlayer.Data.Disconnected) return;
                 foreach (var voteArea in __instance.playerStates)
                 {
-                    if (imitator.jailedPlayer.PlayerId == voteArea.TargetPlayerId)
+                    if (imitator.jailedPlayer.PlayerId == voteArea.PlayerId)
                     {
                         if (!jailed.Contains(imitator.jailedPlayer)) GenCell(imitator, voteArea);
                         else

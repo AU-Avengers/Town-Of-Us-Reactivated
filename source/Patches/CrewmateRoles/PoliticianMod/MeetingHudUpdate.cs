@@ -16,7 +16,7 @@ namespace TownOfUs.CrewmateRoles.PoliticianMod
             var role = (Politician)_role;
             foreach (var state in __instance.playerStates)
             {
-                var targetId = state.TargetPlayerId;
+                var targetId = state.PlayerId;
                 var playerData = Utils.PlayerById(targetId)?.Data;
                 if (playerData == null || playerData.Disconnected)
                 {

@@ -10,8 +10,8 @@ namespace TownOfUs.CrewmateRoles.ProsecutorMod
         public static void UpdateButton(Prosecutor role, MeetingHud __instance)
         {
             var skip = __instance.SkipVoteButton;
-            role.Prosecute.gameObject.SetActive(!PlayerControl.LocalPlayer.Data.IsDead && !skip.voteComplete && !role.StartProsecute && !role.Prosecuted && !role.Player.IsJailed());
-            role.Prosecute.voteComplete = skip.voteComplete;
+            role.Prosecute.gameObject.SetActive(!PlayerControl.LocalPlayer.Data.IsDead && !skip.VoteComplete && !role.StartProsecute && !role.Prosecuted && !role.Player.IsJailed());
+            role.Prosecute.VoteComplete = skip.VoteComplete;
             role.Prosecute.GetComponent<SpriteRenderer>().enabled = skip.GetComponent<SpriteRenderer>().enabled;
             role.Prosecute.GetComponentsInChildren<TextMeshPro>()[0].text = "Prosecute";
         }
@@ -21,7 +21,7 @@ namespace TownOfUs.CrewmateRoles.ProsecutorMod
             var skip = __instance.SkipVoteButton;
             role.Prosecute = Object.Instantiate(skip, skip.transform.parent);
             role.Prosecute.Parent = __instance;
-            role.Prosecute.SetTargetPlayerId(251);
+            role.Prosecute.SetPlayerId(251);
             role.Prosecute.transform.localPosition = skip.transform.localPosition + new Vector3(0f, -0.17f, 0f);
             skip.transform.localPosition += new Vector3(0f, 0.20f, 0f);
             UpdateButton(role, __instance);
@@ -90,7 +90,7 @@ namespace TownOfUs.CrewmateRoles.ProsecutorMod
                 var prosRole = Role.GetRole<Prosecutor>(PlayerControl.LocalPlayer);
                 switch (__instance.state)
                 {
-                    case MeetingHud.VoteStates.Discussion:
+                    case MeetingHud.MeetingStates.Discussion:
                         if (__instance.discussionTimer < GameOptionsManager.Instance.currentNormalGameOptions.DiscussionTime)
                         {
                             prosRole.Prosecute.SetDisabled();

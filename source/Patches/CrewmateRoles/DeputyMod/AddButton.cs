@@ -28,7 +28,7 @@ namespace TownOfUs.CrewmateRoles.DeputyMod
         private static bool IsExempt(PlayerVoteArea voteArea)
         {
             if (voteArea.AmDead) return true;
-            var player = Utils.PlayerById(voteArea.TargetPlayerId);
+            var player = Utils.PlayerById(voteArea.PlayerId);
             if (player.IsJailed()) return true;
             if (PlayerControl.LocalPlayer == player) return true;
             if (PlayerControl.LocalPlayer.IsLover())
@@ -46,7 +46,7 @@ namespace TownOfUs.CrewmateRoles.DeputyMod
 
         public static void GenButton(Deputy role, PlayerVoteArea voteArea)
         {
-            var targetId = voteArea.TargetPlayerId;
+            var targetId = voteArea.PlayerId;
             if (IsExempt(voteArea))
             {
                 role.Buttons[targetId] = null;
@@ -75,7 +75,7 @@ namespace TownOfUs.CrewmateRoles.DeputyMod
         {
             void Listener()
             {
-                var target = Utils.PlayerById(voteArea.TargetPlayerId);
+                var target = Utils.PlayerById(voteArea.PlayerId);
                 if (target == role.Killer && !target.Is(RoleEnum.Pestilence) && !target.IsBlessed())
                 {
                     Shoot(role, target);
@@ -102,7 +102,7 @@ namespace TownOfUs.CrewmateRoles.DeputyMod
         public static void Shoot(Deputy deputy, PlayerControl player, bool checkLover = true)
         {
             PlayerVoteArea voteArea = MeetingHud.Instance.playerStates.First(
-                x => x.TargetPlayerId == player.PlayerId
+                x => x.PlayerId == player.PlayerId
             );
 
             var hudManager = HudManager.Instance;
@@ -267,7 +267,7 @@ namespace TownOfUs.CrewmateRoles.DeputyMod
                 if (role.Blackmailed != null && !blackmailed.Contains(role.Blackmailed))
                 {
                     blackmailed.Add(role.Blackmailed);
-                    if (voteArea.TargetPlayerId == role.Blackmailed.PlayerId)
+                    if (voteArea.PlayerId == role.Blackmailed.PlayerId)
                     {
                         if (BlackmailMeetingUpdate.PrevXMark != null && BlackmailMeetingUpdate.PrevOverlay != null)
                         {
@@ -303,28 +303,28 @@ namespace TownOfUs.CrewmateRoles.DeputyMod
             if (PlayerControl.LocalPlayer.Is(RoleEnum.Vigilante) && !PlayerControl.LocalPlayer.Data.IsDead)
             {
                 var vigi = Role.GetRole<Vigilante>(PlayerControl.LocalPlayer);
-                ShowHideButtonsVigi.HideTarget(vigi, voteArea.TargetPlayerId);
+                ShowHideButtonsVigi.HideTarget(vigi, voteArea.PlayerId);
             }
 
             if (PlayerControl.LocalPlayer.Is(AbilityEnum.Assassin) && !PlayerControl.LocalPlayer.Data.IsDead)
             {
                 var assassin = Ability.GetAbility<Assassin>(PlayerControl.LocalPlayer);
-                ShowHideButtons.HideTarget(assassin, voteArea.TargetPlayerId);
+                ShowHideButtons.HideTarget(assassin, voteArea.PlayerId);
             }
 
             if (PlayerControl.LocalPlayer.Is(RoleEnum.Doomsayer) && !PlayerControl.LocalPlayer.Data.IsDead)
             {
                 var doom = Role.GetRole<Doomsayer>(PlayerControl.LocalPlayer);
-                ShowHideButtonsDoom.HideTarget(doom, voteArea.TargetPlayerId);
+                ShowHideButtonsDoom.HideTarget(doom, voteArea.PlayerId);
             }
 
             if (PlayerControl.LocalPlayer.Is(RoleEnum.Deputy) && !PlayerControl.LocalPlayer.Data.IsDead)
             {
                 var dep = Role.GetRole<Deputy>(PlayerControl.LocalPlayer);
-                if (dep.Buttons.Count > 0 && dep.Buttons[voteArea.TargetPlayerId] != null)
+                if (dep.Buttons.Count > 0 && dep.Buttons[voteArea.PlayerId] != null)
                 {
-                    dep.Buttons[voteArea.TargetPlayerId].SetActive(false);
-                    dep.Buttons[voteArea.TargetPlayerId].GetComponent<PassiveButton>().OnClick = new Button.ButtonClickedEvent();
+                    dep.Buttons[voteArea.PlayerId].SetActive(false);
+                    dep.Buttons[voteArea.PlayerId].GetComponent<PassiveButton>().OnClick = new Button.ButtonClickedEvent();
                 }
             }
 
@@ -334,7 +334,7 @@ namespace TownOfUs.CrewmateRoles.DeputyMod
                 var index = int.MaxValue;
                 for (var i = 0; i < swapper.ListOfActives.Count; i++)
                 {
-                    if (swapper.ListOfActives[i].Item1 == voteArea.TargetPlayerId)
+                    if (swapper.ListOfActives[i].Item1 == voteArea.PlayerId)
                     {
                         index = i;
                         break;
@@ -361,22 +361,22 @@ namespace TownOfUs.CrewmateRoles.DeputyMod
 
             foreach (var playerVoteArea in meetingHud.playerStates)
             {
-                if (playerVoteArea.VotedFor != player.PlayerId) continue;
+                if (playerVoteArea.VotedForId != player.PlayerId) continue;
                 playerVoteArea.UnsetVote();
-                var voteAreaPlayer = Utils.PlayerById(playerVoteArea.TargetPlayerId);
+                var voteAreaPlayer = Utils.PlayerById(playerVoteArea.PlayerId);
                 if (voteAreaPlayer.Is(RoleEnum.Prosecutor))
                 {
                     var pros = Role.GetRole<Prosecutor>(voteAreaPlayer);
                     pros.ProsecuteThisMeeting = false;
                 }
                 if (!voteAreaPlayer.AmOwner) continue;
-                meetingHud.ClearVote();
+                meetingHud.ClearVote(playerVoteArea.VotedForId, true);
             }
 
             if (PlayerControl.LocalPlayer.Is(RoleEnum.Imitator) && !PlayerControl.LocalPlayer.Data.IsDead)
             {
                 var imitatorRole = Role.GetRole<Imitator>(PlayerControl.LocalPlayer);
-                if (MeetingHud.Instance.state != MeetingHud.VoteStates.Results && MeetingHud.Instance.state != MeetingHud.VoteStates.Proceeding)
+                if (MeetingHud.Instance.state != MeetingHud.MeetingStates.Results && MeetingHud.Instance.state != MeetingHud.MeetingStates.Proceeding)
                 {
                     AddButtonImitator.GenButton(imitatorRole, voteArea, true);
                 }

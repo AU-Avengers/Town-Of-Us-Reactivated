@@ -16,7 +16,7 @@ namespace TownOfUs.ImpostorRoles.HypnotistMod
             var role = (Hypnotist)_role;
             foreach (var state in __instance.playerStates)
             {
-                var targetId = state.TargetPlayerId;
+                var targetId = state.PlayerId;
                 if (role.HypnotisedPlayers.Contains(targetId) && role.Player.PlayerId != targetId) state.NameText.color = new Color(0.6f, 0f, 0f);
             }
         }

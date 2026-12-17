@@ -17,7 +17,7 @@ namespace TownOfUs.CrewmateRoles.MedicMod
 
         private static bool IsExempt(PlayerVoteArea voteArea)
         {
-            var player = Utils.PlayerById(voteArea.TargetPlayerId);
+            var player = Utils.PlayerById(voteArea.PlayerId);
             if (player == null || player.Data.Disconnected) {
                 return true;
             } else {
@@ -28,7 +28,7 @@ namespace TownOfUs.CrewmateRoles.MedicMod
         public static void GenButton(Medic role, PlayerVoteArea voteArea)
         {
             
-            var targetId = voteArea.TargetPlayerId;
+            var targetId = voteArea.PlayerId;
             if (IsExempt(voteArea))
             {
                 return;
@@ -37,7 +37,7 @@ namespace TownOfUs.CrewmateRoles.MedicMod
             var newButton = Object.Instantiate(colorButton, voteArea.transform);
             var renderer = newButton.GetComponent<SpriteRenderer>();
 
-            PlayerControl playerControl = PlayerControl.AllPlayerControls.ToArray().FirstOrDefault(p => p.PlayerId == voteArea.TargetPlayerId);
+            PlayerControl playerControl = PlayerControl.AllPlayerControls.ToArray().FirstOrDefault(p => p.PlayerId == voteArea.PlayerId);
 
             if (role.LightDarkColors[playerControl.GetDefaultOutfit().ColorId] == "lighter") {
                 renderer.sprite = LighterSprite;

@@ -71,7 +71,7 @@ namespace TownOfUs.Patches
             }
             if (MeetingHud.Instance)
             {
-                PlayerVoteArea voteArea = MeetingHud.Instance.playerStates.First(x => x.TargetPlayerId == player.PlayerId);
+                PlayerVoteArea voteArea = MeetingHud.Instance.playerStates.First(x => x.PlayerId == player.PlayerId);
 
                 if (!player.Data.IsDead)
                 {
@@ -91,7 +91,7 @@ namespace TownOfUs.Patches
                     if (role.Blackmailed != null && !blackmailed.Contains(role.Blackmailed))
                     {
                         blackmailed.Add(role.Blackmailed);
-                        if (voteArea.TargetPlayerId == role.Blackmailed.PlayerId)
+                        if (voteArea.PlayerId == role.Blackmailed.PlayerId)
                         {
                             if (BlackmailMeetingUpdate.PrevXMark != null && BlackmailMeetingUpdate.PrevOverlay != null)
                             {
@@ -128,29 +128,29 @@ namespace TownOfUs.Patches
                 if (PlayerControl.LocalPlayer.Is(RoleEnum.Deputy) && !PlayerControl.LocalPlayer.Data.IsDead)
                 {
                     var dep = Role.GetRole<Deputy>(PlayerControl.LocalPlayer);
-                    if (dep.Buttons.Count > 0 && dep.Buttons[voteArea.TargetPlayerId] != null)
+                    if (dep.Buttons.Count > 0 && dep.Buttons[voteArea.PlayerId] != null)
                     {
-                        dep.Buttons[voteArea.TargetPlayerId].SetActive(false);
-                        dep.Buttons[voteArea.TargetPlayerId].GetComponent<PassiveButton>().OnClick = new Button.ButtonClickedEvent();
+                        dep.Buttons[voteArea.PlayerId].SetActive(false);
+                        dep.Buttons[voteArea.PlayerId].GetComponent<PassiveButton>().OnClick = new Button.ButtonClickedEvent();
                     }
                 }
 
                 if (PlayerControl.LocalPlayer.Is(RoleEnum.Vigilante) && !PlayerControl.LocalPlayer.Data.IsDead)
                 {
                     var vigi = Role.GetRole<Vigilante>(PlayerControl.LocalPlayer);
-                    ShowHideButtonsVigi.HideTarget(vigi, voteArea.TargetPlayerId);
+                    ShowHideButtonsVigi.HideTarget(vigi, voteArea.PlayerId);
                 }
 
                 if (PlayerControl.LocalPlayer.Is(AbilityEnum.Assassin) && !PlayerControl.LocalPlayer.Data.IsDead)
                 {
                     var assassin = Ability.GetAbility<Assassin>(PlayerControl.LocalPlayer);
-                    ShowHideButtons.HideTarget(assassin, voteArea.TargetPlayerId);
+                    ShowHideButtons.HideTarget(assassin, voteArea.PlayerId);
                 }
 
                 if (PlayerControl.LocalPlayer.Is(RoleEnum.Doomsayer) && !PlayerControl.LocalPlayer.Data.IsDead)
                 {
                     var doom = Role.GetRole<Doomsayer>(PlayerControl.LocalPlayer);
-                    ShowHideButtonsDoom.HideTarget(doom, voteArea.TargetPlayerId);
+                    ShowHideButtonsDoom.HideTarget(doom, voteArea.PlayerId);
                 }
 
                 if (PlayerControl.LocalPlayer.Is(RoleEnum.Swapper) && !PlayerControl.LocalPlayer.Data.IsDead)
@@ -159,7 +159,7 @@ namespace TownOfUs.Patches
                     var index = int.MaxValue;
                     for (var i = 0; i < swapper.ListOfActives.Count; i++)
                     {
-                        if (swapper.ListOfActives[i].Item1 == voteArea.TargetPlayerId)
+                        if (swapper.ListOfActives[i].Item1 == voteArea.PlayerId)
                         {
                             index = i;
                             break;
@@ -186,16 +186,16 @@ namespace TownOfUs.Patches
 
                 foreach (var playerVoteArea in MeetingHud.Instance.playerStates)
                 {
-                    if (playerVoteArea.VotedFor != player.PlayerId) continue;
+                    if (playerVoteArea.VotedForId != player.PlayerId) continue;
                     playerVoteArea.UnsetVote();
-                    var voteAreaPlayer = Utils.PlayerById(playerVoteArea.TargetPlayerId);
+                    var voteAreaPlayer = Utils.PlayerById(playerVoteArea.PlayerId);
                     if (voteAreaPlayer.Is(RoleEnum.Prosecutor))
                     {
                         var pros = Role.GetRole<Prosecutor>(voteAreaPlayer);
                         pros.ProsecuteThisMeeting = false;
                     }
                     if (!voteAreaPlayer.AmOwner) continue;
-                    MeetingHud.Instance.ClearVote();
+                    MeetingHud.Instance.ClearVote(playerVoteArea.VotedForId, true);
                 }
 
                 if (PlayerControl.LocalPlayer.Is(RoleEnum.Imitator) && !PlayerControl.LocalPlayer.Data.IsDead)
@@ -204,7 +204,7 @@ namespace TownOfUs.Patches
                     var index = int.MaxValue;
                     for (var i = 0; i < imitatorRole.ListOfActives.Count; i++)
                     {
-                        if (imitatorRole.ListOfActives[i].Item1 == voteArea.TargetPlayerId)
+                        if (imitatorRole.ListOfActives[i].Item1 == voteArea.PlayerId)
                         {
                             index = i;
                             break;

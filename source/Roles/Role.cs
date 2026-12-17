@@ -335,8 +335,8 @@ namespace TownOfUs.Roles
                 }
             }
 
-            if (player != null && (MeetingHud.Instance.state == MeetingHud.VoteStates.Proceeding ||
-                                   MeetingHud.Instance.state == MeetingHud.VoteStates.Results)) return PlayerName;
+            if (player != null && (MeetingHud.Instance.state == MeetingHud.MeetingStates.Proceeding ||
+                                   MeetingHud.Instance.state == MeetingHud.MeetingStates.Results)) return PlayerName;
 
             if (!revealRole) return PlayerName;
 
@@ -441,7 +441,7 @@ namespace TownOfUs.Roles
         public static Role GetRole(PlayerVoteArea area)
         {
             var player = PlayerControl.AllPlayerControls.ToArray()
-                .FirstOrDefault(x => x.PlayerId == area.TargetPlayerId);
+                .FirstOrDefault(x => x.PlayerId == area.PlayerId);
             return player == null ? null : GetRole(player);
         }
 

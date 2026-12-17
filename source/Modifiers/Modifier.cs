@@ -124,7 +124,7 @@ namespace TownOfUs.Modifiers
         public static Modifier[] GetModifiers(PlayerVoteArea area)
         {
             var player = PlayerControl.AllPlayerControls.ToArray()
-                .FirstOrDefault(x => x.PlayerId == area.TargetPlayerId);
+                .FirstOrDefault(x => x.PlayerId == area.PlayerId);
             return player == null ? null : GetModifiers(player);
         }
     }
@@ -211,7 +211,7 @@ namespace TownOfUs.Modifiers
         public static Ability GetAbility(PlayerVoteArea area)
         {
             var player = PlayerControl.AllPlayerControls.ToArray()
-                .FirstOrDefault(x => x.PlayerId == area.TargetPlayerId);
+                .FirstOrDefault(x => x.PlayerId == area.PlayerId);
             return player == null ? null : GetAbility(player);
         }
 

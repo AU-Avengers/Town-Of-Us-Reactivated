@@ -51,29 +51,29 @@ namespace TownOfUs.CrewmateRoles.MayorMod
         public static void RemoveAssassin(Mayor mayor)
         {
             PlayerVoteArea voteArea = MeetingHud.Instance.playerStates.First(
-                x => x.TargetPlayerId == mayor.Player.PlayerId);
+                x => x.PlayerId == mayor.Player.PlayerId);
 
             if (PlayerControl.LocalPlayer.Is(AbilityEnum.Assassin))
             {
                 var assassin = Ability.GetAbility<Assassin>(PlayerControl.LocalPlayer);
-                ShowHideButtons.HideTarget(assassin, voteArea.TargetPlayerId);
+                ShowHideButtons.HideTarget(assassin, voteArea.PlayerId);
                 voteArea.NameText.transform.localPosition = new Vector3(0.3384f, 0.0311f, -0.1f);
             }
             else if (PlayerControl.LocalPlayer.Is(RoleEnum.Doomsayer))
             {
                 var doomsayer = Role.GetRole<Doomsayer>(PlayerControl.LocalPlayer);
-                ShowHideButtonsDoom.HideTarget(doomsayer, voteArea.TargetPlayerId);
+                ShowHideButtonsDoom.HideTarget(doomsayer, voteArea.PlayerId);
                 voteArea.NameText.transform.localPosition = new Vector3(0.3384f, 0.0311f, -0.1f);
                 foreach (var (targetId, guessText) in doomsayer.RoleGuess)
                 {
-                    if (!guessText.isActiveAndEnabled || voteArea.TargetPlayerId != targetId) continue;
+                    if (!guessText.isActiveAndEnabled || voteArea.PlayerId != targetId) continue;
                     guessText.gameObject.SetActive(false);
                 }
             }
             else if (PlayerControl.LocalPlayer.Is(RoleEnum.Vigilante))
             {
                 var vigilante = Role.GetRole<Vigilante>(PlayerControl.LocalPlayer);
-                ShowHideButtonsVigi.HideTarget(vigilante, voteArea.TargetPlayerId);
+                ShowHideButtonsVigi.HideTarget(vigilante, voteArea.PlayerId);
                 voteArea.NameText.transform.localPosition = new Vector3(0.3384f, 0.0311f, -0.1f);
             }
         }
@@ -92,7 +92,7 @@ namespace TownOfUs.CrewmateRoles.MayorMod
             var mayorrole = Role.GetRole<Mayor>(PlayerControl.LocalPlayer);
             if (mayorrole.Revealed) return;
             for (var i = 0; i < __instance.playerStates.Length; i++)
-                if (PlayerControl.LocalPlayer.PlayerId == __instance.playerStates[i].TargetPlayerId)
+                if (PlayerControl.LocalPlayer.PlayerId == __instance.playerStates[i].PlayerId)
                 {
                     GenButton(mayorrole, i);
                 }

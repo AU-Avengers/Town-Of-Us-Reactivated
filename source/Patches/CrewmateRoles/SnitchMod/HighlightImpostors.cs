@@ -16,7 +16,7 @@ namespace TownOfUs.CrewmateRoles.SnitchMod
             {
                 foreach (var state in __instance.playerStates)
                 {
-                    if (player.PlayerId != state.TargetPlayerId) continue;
+                    if (player.PlayerId != state.PlayerId) continue;
                     var role = Role.GetRole(player);
                     if (player.Is(Faction.Impostors) && Role.GetRole(player).formerRole == RoleEnum.None)
                         state.NameText.color = Palette.ImpostorRed;
