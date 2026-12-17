@@ -3,6 +3,7 @@ using UnityEngine;
 using Object = UnityEngine.Object;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using System.Linq;
+using InnerNet;
 using TownOfUs.CrewmateRoles.MedicMod;
 using TownOfUs.Extensions;
 using TownOfUs.Patches;
@@ -14,7 +15,7 @@ namespace TownOfUs.CrewmateRoles.HunterMod
     [HarmonyPatch(typeof(MeetingHud), nameof(MeetingHud.CastVote))]
     internal class CastVote
     {
-        private static void Postfix(MeetingHud __instance, [HarmonyArgument(0)] byte srcPlayerId, [HarmonyArgument(1)] byte suspectPlayerId)
+        private static void Postfix(MeetingHud __instance, [HarmonyArgument(0)] PlayerId srcPlayerId, [HarmonyArgument(1)] PlayerId suspectPlayerId)
         {
             var votingPlayer = Utils.PlayerById(srcPlayerId);
             var suspectPlayer = Utils.PlayerById(suspectPlayerId);
