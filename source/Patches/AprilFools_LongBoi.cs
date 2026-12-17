@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+﻿/*using HarmonyLib;
 
 namespace TownOfUs.Patches;
 
@@ -11,4 +11,4 @@ public static class LongBoiPatches
     {
         while (colorIndex >= __instance.heightsPerColor.Count) colorIndex -= __instance.heightsPerColor.Count;
     }
-}
+}*/

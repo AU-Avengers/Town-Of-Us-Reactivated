@@ -17,7 +17,7 @@ namespace TownOfUs.Patches
         {
             {0, "Off"},
             {1, "Horse"},
-            {2, "Long"}
+            /*{2, "Long"}*/
         };
 
         [HarmonyPatch(typeof(MainMenuManager), nameof(MainMenuManager.Start))]
@@ -44,7 +44,8 @@ namespace TownOfUs.Patches
                 passive.OnClick.AddListener((Action)(() =>
                 {
                     int num = CurrentMode + 1;
-                    CurrentMode = num > 2 ? 0 : num;
+                    // CurrentMode = num > 2 ? 0 : num;
+                    CurrentMode = num > 1 ? 0 : num;
                     var text = aprilfoolstoggle.transform.GetChild(0).GetChild(0).GetComponent<TextMeshPro>();
                     text.text = $"April fools mode: {Modes[CurrentMode]}";
                 }));
@@ -65,14 +66,14 @@ namespace TownOfUs.Patches
             }
         }
 
-        [HarmonyPatch(typeof(AprilFoolsMode), nameof(AprilFoolsMode.ShouldLongAround))]
+        /*[HarmonyPatch(typeof(AprilFoolsMode), nameof(AprilFoolsMode.ShouldLongAround))]
         [HarmonyPrefix]
 
         public static bool Prefix(ref bool __result)
         {
             __result = CurrentMode == 2;
             return false;
-        }
+        }*/
 
         [HarmonyPatch(typeof(PlayerPhysics), nameof(PlayerPhysics.SetBodyType))]
         [HarmonyPrefix]
@@ -97,9 +98,9 @@ namespace TownOfUs.Patches
                 case 1:
                     __result = PlayerBodyTypes.Horse;
                     return false;
-                case 2:
+                /*case 2:
                     __result = PlayerBodyTypes.Long;
-                    return false;
+                    return false;*/
                 default:
                     return true;
             }
