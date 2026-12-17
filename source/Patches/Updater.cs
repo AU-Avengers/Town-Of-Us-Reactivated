@@ -23,7 +23,12 @@ namespace TownOfUs
 
         private static void Prefix(MainMenuManager __instance)
         {
-            //Check if there's a ToU update
+            //Check if there's a ToU update, unless running on mobile.
+            if (TownOfUs.IsMobile)
+            {
+                CheckedBadVersion = true;
+                return;
+            }
             ModUpdater.LaunchUpdater();
             if (!CheckedBadVersion)
             {
@@ -39,7 +44,26 @@ namespace TownOfUs
                         RequiredVersions.Add(Version.Parse(pair.Key), (AuSupport)pair.Value);
                     }
 
-                    if (!RequiredVersions.TryGetValue(auVersion, out var support) || support is AuSupport.Broken)
+                    if (!RequiredVersions.TryGetValue(auVersion, out var support))
+                    {
+                        var mainInfo = $"Town of Us {TownOfUs.VersionString} <i>should</i> work fine, but support is unknown.";
+                        string info =
+                            $"ALERT\n{mainInfo}\nRunning AU v{Application.version}"
+                            + "\nvisit Github or Discord for any help";
+                        TwitchManager man = TwitchManager.Instance;
+                        ModUpdater.InfoPopup = UnityEngine.Object.Instantiate(man.TwitchPopup);
+                        ModUpdater.InfoPopup.TextAreaTMP.fontSize *= 0.68f;
+                        ModUpdater.InfoPopup.TextAreaTMP.enableAutoSizing = true;
+                        ModUpdater.InfoPopup.Show(info);
+                        ModUpdater.InfoPopup.StartCoroutine(Effects.Lerp(0.01f,
+                            new Action<float>((p) => { ModUpdater.setPopupText(info); })));
+                        ModUpdater.AuVersionSupported = AuSupport.Unknown;
+                        PluginSingleton<TownOfUs>.Instance.Log.LogMessage(
+                            $"Current AU Version is {Application.version} | Tou Support: {AuSupport.Unknown}");
+
+                        return;
+                    }
+                    else if (support is AuSupport.Broken)
                     {
                         string action = auVersion > RequiredVersions.Keys.Max() ? "downgrade" : "update";
                         var neededVersions = RequiredVersions.Where(x => x.Value is AuSupport.Preferred)
@@ -48,7 +72,7 @@ namespace TownOfUs
                             ? $"Town of Us {TownOfUs.VersionString} requires one of the following Among Us versions: {string.Join(",", neededVersions)}!"
                             : $"Town of Us {TownOfUs.VersionString} requires Among Us v{neededVersions.First()}!";
                         string info =
-                            $"ALERT\n{mainInfo}\nyou have {Application.version}\nPlease {action} Among Us!"
+                            $"ALERT\n{mainInfo}\nRunning AU v{Application.version}\nPlease {action} Among Us!"
                             + "\nvisit Github or Discord for any help";
                         TwitchManager man = TwitchManager.Instance;
                         ModUpdater.InfoPopup = UnityEngine.Object.Instantiate(man.TwitchPopup);
@@ -449,6 +473,7 @@ namespace TownOfUs
     {
         Preferred,
         Usable,
-        Broken
+        Broken,
+        Unknown
     }
 }

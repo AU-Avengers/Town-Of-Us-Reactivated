@@ -28,6 +28,7 @@ namespace TownOfUs
     [ReactorModFlags(Reactor.Networking.ModFlags.RequireOnAllClients)]
     public class TownOfUs : BasePlugin
     {
+        public static bool IsMobile => Constants.GetPlatformType() is Platforms.Android or Platforms.IPhone;
         public static string DataPath => Path.GetFullPath("reactivated_presets", Application.persistentDataPath);
         public const string Id = "com.reactivated.townofus";
         public const string VersionString = "6.0.0";
