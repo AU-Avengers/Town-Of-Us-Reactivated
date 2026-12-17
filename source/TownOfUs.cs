@@ -29,9 +29,13 @@ namespace TownOfUs
     public class TownOfUs : BasePlugin
     {
         public static bool IsMobile => Constants.GetPlatformType() is Platforms.Android or Platforms.IPhone;
-        public static string DataPath => Path.GetFullPath("reactivated_presets", Application.persistentDataPath);
+        public static string StarlightPath => Environment.GetEnvironmentVariable("STAR_DATA_PATH")!;
+
+        public static string DataPath => Path.GetFullPath(
+            "reactivated_presets", IsMobile ? StarlightPath : Application.persistentDataPath
+        );
         public const string Id = "com.reactivated.townofus";
-        public const string VersionString = "6.0.0";
+        public const string VersionString = "6.1.0";
         public static System.Version Version = System.Version.Parse(VersionString);
         public const string VersionTag = "<color=#ff33fc></color>";
 
