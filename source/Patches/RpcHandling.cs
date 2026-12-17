@@ -1455,13 +1455,15 @@ namespace TownOfUs
                     case CustomRPC.SetSettings:
                         readByte = reader.ReadByte();
                         GameOptionsManager.Instance.currentNormalGameOptions.MapId = readByte == byte.MaxValue ? (byte)0 : readByte;
-                        GameOptionsManager.Instance.currentNormalGameOptions.RoleOptions.SetRoleRate(RoleTypes.Scientist, 0, 0);
-                        GameOptionsManager.Instance.currentNormalGameOptions.RoleOptions.SetRoleRate(RoleTypes.Engineer, 0, 0);
-                        GameOptionsManager.Instance.currentNormalGameOptions.RoleOptions.SetRoleRate(RoleTypes.GuardianAngel, 0, 0);
-                        GameOptionsManager.Instance.currentNormalGameOptions.RoleOptions.SetRoleRate(RoleTypes.Tracker, 0, 0);
-                        GameOptionsManager.Instance.currentNormalGameOptions.RoleOptions.SetRoleRate(RoleTypes.Noisemaker, 0, 0);
-                        GameOptionsManager.Instance.currentNormalGameOptions.RoleOptions.SetRoleRate(RoleTypes.Shapeshifter, 0, 0);
-                        GameOptionsManager.Instance.currentNormalGameOptions.RoleOptions.SetRoleRate(RoleTypes.Phantom, 0, 0);
+                        foreach (var roleType in Enum.GetValues<RoleTypes>())
+                        {
+                            if (roleType is RoleTypes.Crewmate or RoleTypes.CrewmateGhost or RoleTypes.Impostor
+                                or RoleTypes.ImpostorGhost)
+                            {
+                                continue;
+                            }
+                            GameOptionsManager.Instance.currentNormalGameOptions.RoleOptions.SetRoleRate(roleType, 0, 0);
+                        }
                         RandomMap.AdjustSettings(readByte);
                         break;
                     case CustomRPC.SetPostRoles:
