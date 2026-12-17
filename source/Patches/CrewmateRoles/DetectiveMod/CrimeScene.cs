@@ -17,13 +17,13 @@ namespace TownOfUs.CrewmateRoles.DetectiveMod
             {
                 if (player.Data.IsDead) continue;
                 if (player.PlayerId == PlayerControl.LocalPlayer.PlayerId) continue;
-                Debug.Log(GetComponent<BoxCollider2D>().IsTouching(player.Collider));
+                Debug(GetComponent<BoxCollider2D>().IsTouching(player.Collider));
                 if (Vector2.Distance(player.GetTruePosition(), gameObject.transform.position) >
                       LegacyGameOptions.KillDistances[GameOptionsManager.Instance.currentNormalGameOptions.KillDistance]) continue;
                 //if (!GetComponent<BoxCollider2D>().IsTouching(player.Collider)) continue;
                 if (!ScenePlayers.Contains(player.PlayerId) && player.PlayerId != PlayerControl.LocalPlayer.PlayerId)
                 {
-                    Debug.Log(player.name + " contaminated the crime scene");
+                    Debug(player.name + " contaminated the crime scene");
                     ScenePlayers.Add(player.PlayerId);
                 }
             }

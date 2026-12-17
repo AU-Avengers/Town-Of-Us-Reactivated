@@ -152,7 +152,7 @@ namespace TownOfUs.CrewmateRoles.MayorMod
                                 {
                                     if (playerInfo == null)
                                     {
-                                        Debug.LogError(string.Format("Couldn't find player info for voter: {0}",
+                                        Error(string.Format("Couldn't find player info for voter: {0}",
                                             voteState.VoterId));
                                         prosRole.Prosecuted = true;
                                     }
@@ -184,7 +184,7 @@ namespace TownOfUs.CrewmateRoles.MayorMod
 
                         if (playerInfo == null)
                         {
-                            Debug.LogError(string.Format("Couldn't find player info for voter: {0}",
+                            Error(string.Format("Couldn't find player info for voter: {0}",
                                 voteState.VoterId));
                         }
                         else if (i == 0 && voteState.SkippedVote)
@@ -206,7 +206,7 @@ namespace TownOfUs.CrewmateRoles.MayorMod
                                 {
                                     if (playerInfo == null)
                                     {
-                                        Debug.LogError(string.Format("Couldn't find player info for voter: {0}",
+                                        Error(string.Format("Couldn't find player info for voter: {0}",
                                             voteState.VoterId));
                                     }
                                     else if (i == 0 && voteState.SkippedVote)

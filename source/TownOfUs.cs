@@ -143,6 +143,8 @@ namespace TownOfUs
 
         public static ConfigEntry<bool> SeeSettingNotifier { get; set; }
 
+        public static ConfigEntry<bool> AutoDownloadCosmetics { get; private set; }
+
         public static string RuntimeLocation;
 
         public override void Load()
@@ -270,9 +272,14 @@ namespace TownOfUs
 
             DeadSeeGhosts = Config.Bind("Settings", "Dead See Other Ghosts", true, "Whether you see other dead players' ghosts while you're dead");
             SeeSettingNotifier = Config.Bind("Settings", "See Setting Notifier", true, "Whether you see setting changes in lobby at bottom left");
+            AutoDownloadCosmetics = Config.Bind("Settings", "Auto Download Cosmetics", true, "Whether to download cosmetics when Corsac is detected.");
 
             _harmony.PatchAll();
             SubmergedCompatibility.Initialize();
+
+            IL2CPPChainloader.Instance.Finished +=
+                CosmeticsHandler
+                    .InitCorsac; // Download cosmetics if Corsac is installed.
             IL2CPPChainloader.Instance.Finished += LevelImpostorCompatibility.Initialize; // LI has a circular dependency on TOU, so we need to wait for LI to finish loading before we can initialize it
 
             ServerManager.DefaultRegions = new Il2CppReferenceArray<IRegionInfo>(new IRegionInfo[0]);
